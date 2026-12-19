@@ -38,6 +38,8 @@ La certificación valida habilidades prácticas y teóricas en los siguientes do
 
 * **Organismo:** 17th International Conference on Applied Human Factors and Ergonomics (AHFE 2026), Fenerbahçe University, Estambul, Turquía.
 * **Paper Title:** *A Unified Taxonomy of Deep Learning Optimizers for Scalable and Efficient AI Systems*
-* **Paper ID:** `1410`
+* **Paper ID:** `1410` | **Serie:** AHFE Open Access (`ISSN 2771-0718`, Vol. 203)
+* **Indexación Scopus:** [Scopus Record 105053488284](https://www.scopus.com/pages/publications/105053488284)
+* **Acceso Abierto:** [AHFE Discoveries](https://ahfediscoveries.org/openaccess-publications/article/978-1-964867-79-3/978-1-964867-79-3_15)
 * **DOI:** [10.54941/ahfe1008074](https://doi.org/10.54941/ahfe1008074)
 * **Documento:** [Certificado de Ponencia y Publicación (PDF)](/docs/AHFE2026_Certificate_Jonathan_Luzuriaga.pdf)

@@ -62,7 +62,8 @@ Peer-reviewed paper presented at the *17th International Conference on Applied H
 
 <div class="action-links">
   <a class="action-btn btn-code" href="https://github.com/LuzuJ/Experimentos-LLMs" target="_blank" rel="noopener">View Code (GitHub)</a>
-  <a class="action-btn btn-code" href="https://openaccess.cms-conferences.org/publications/book/978-1-964867-79-3/article/978-1-964867-79-3_15" target="_blank" rel="noopener">Read Publication (Open Access)</a>
+  <a class="action-btn btn-code" href="https://ahfediscoveries.org/openaccess-publications/article/978-1-964867-79-3/978-1-964867-79-3_15" target="_blank" rel="noopener">Read Publication (AHFE Discoveries)</a>
+  <a class="action-btn btn-code" href="https://www.scopus.com/pages/publications/105053488284" target="_blank" rel="noopener">Scopus Record</a>
   <a class="action-btn btn-arch" href="/en/investigacion-ia/taxonomia-optimizadores-ahfe/">Read Architecture</a>
 </div>
 

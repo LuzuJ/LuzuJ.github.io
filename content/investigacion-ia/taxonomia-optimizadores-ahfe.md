@@ -8,7 +8,8 @@ tags: ["Deep Learning", "Optimizers", "Research", "AHFE 2026", "Python", "VRAM E
 
 <div class="action-links">
   <a class="action-btn btn-code" href="https://github.com/LuzuJ/Experimentos-LLMs" target="_blank" rel="noopener">Ver Código (GitHub)</a>
-  <a class="action-btn btn-code" href="https://openaccess.cms-conferences.org/publications/book/978-1-964867-79-3/article/978-1-964867-79-3_15" target="_blank" rel="noopener">Publicación (Open Access)</a>
+  <a class="action-btn btn-arch" href="https://ahfediscoveries.org/openaccess-publications/article/978-1-964867-79-3/978-1-964867-79-3_15" target="_blank" rel="noopener">Publicación (AHFE Discoveries)</a>
+  <a class="action-btn btn-code" href="https://www.scopus.com/pages/publications/105053488284" target="_blank" rel="noopener">Indexación Scopus</a>
   <a class="action-btn btn-doc" href="/docs/AHFE2026_Certificate_Jonathan_Luzuriaga.pdf" target="_blank">Certificado de Presentación (PDF)</a>
 </div>
 
@@ -16,7 +17,8 @@ tags: ["Deep Learning", "Optimizers", "Research", "AHFE 2026", "Python", "VRAM E
 
 * **Conferencia:** 17th International Conference on Applied Human Factors and Ergonomics (AHFE 2026), Fenerbahçe University, Estambul, Turquía.
 * **Artículo:** *A Unified Taxonomy of Deep Learning Optimizers for Scalable and Efficient AI Systems*.
-* **Publicación Oficial:** AHFE Open Access, Vol. 203.
+* **Publicación Oficial:** AHFE Open Access Series, Vol. 203 (`ISSN 2771-0718`) — [AHFE Discoveries](https://ahfediscoveries.org/openaccess-publications/article/978-1-964867-79-3/978-1-964867-79-3_15).
+* **Indexación:** [Scopus (ID 105053488284)](https://www.scopus.com/pages/publications/105053488284).
 * **DOI:** [10.54941/ahfe1008074](https://doi.org/10.54941/ahfe1008074)
 * **Paper ID:** 1410
 

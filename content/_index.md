@@ -62,7 +62,8 @@ Publicación científica en *Applied Human Factors and Ergonomics (AHFE) 2026*, 
 
 <div class="action-links">
   <a class="action-btn btn-code" href="https://github.com/LuzuJ/Experimentos-LLMs" target="_blank" rel="noopener">Ver Código (GitHub)</a>
-  <a class="action-btn btn-code" href="https://openaccess.cms-conferences.org/publications/book/978-1-964867-79-3/article/978-1-964867-79-3_15" target="_blank" rel="noopener">Ver Publicación (Open Access)</a>
+  <a class="action-btn btn-code" href="https://ahfediscoveries.org/openaccess-publications/article/978-1-964867-79-3/978-1-964867-79-3_15" target="_blank" rel="noopener">Ver Publicación (AHFE Discoveries)</a>
+  <a class="action-btn btn-code" href="https://www.scopus.com/pages/publications/105053488284" target="_blank" rel="noopener">Indexación Scopus</a>
   <a class="action-btn btn-arch" href="/investigacion-ia/taxonomia-optimizadores-ahfe/">Leer Arquitectura</a>
 </div>
 
