@@ -1,9 +1,9 @@
 ---
-title: "Manticore Labs — Workflow Orchestration & Idempotent Sync"
-description: "Cross-team operational pipeline engineering with n8n and Notion API under strict rate limiting and state deduplication."
-date: 2026-09-25
+title: "Manticore Labs — AI Workflow Orchestration, MCP & Idempotent Sync"
+description: "Role-based internal portals, operational automation with n8n, Notion API, and DeepSeek API, and production AI-assisted engineering workflows (MCP, Cursor, agents, and skills)."
+date: 2026-12-19
 weight: 50
-tags: ["n8n", "Notion API", "Automation", "Distributed Workflows", "CI/CD", "Idempotency"]
+tags: ["n8n", "Notion API", "DeepSeek API", "MCP", "AI Agents", "Automation", "CI/CD", "Idempotency"]
 ---
 
 <div class="action-links">
@@ -41,3 +41,8 @@ $$t_{\text{wait}} = \min(t_{\max}, t_{\text{base}} \cdot 2^{\text{retry}}) + \te
 
 ### 2.2. Idempotency & Cycle Prevention
 For bidirectional workflows, preventing infinite feedback loops is paramount. The pipeline evaluates a SHA-256 digest of payload fields; if the hash matches the last persisted state, the pipeline terminates execution with zero mutations, eliminating duplicate API calls.
+
+## 3. Operational Portals, DeepSeek API & Production AI Engineering (MCP)
+* **Role-Based Internal Portals:** Backend services and frontend interfaces supporting role-based operational workflows.
+* **DeepSeek API Automation:** Automated requirements intake, centralized documentation, time/meeting tracking, and outreach pipelines combining `n8n`, `Notion API`, and `DeepSeek API`.
+* **Production AI-Assisted Engineering:** Operational **MCP (Model Context Protocol)** integrations, advanced **Cursor** configurations, and reproducible automation via **agents and skills**.

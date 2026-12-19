@@ -7,7 +7,7 @@ tags: ["Go", "Rust", "Zero-Trust", "NATS", "PostgreSQL", "C4 Model", "Cryptograp
 ---
 
 <div class="action-links">
-  <a class="action-btn btn-code" href="https://github.com/LynxCores/Juez-Seguro.git" target="_blank" rel="noopener">View Code (GitHub)</a>
+  <a class="action-btn btn-code" href="https://github.com/LynxCores/Juez-Seguro" target="_blank" rel="noopener">View Code (GitHub)</a>
   <a class="action-btn btn-doc" href="/docs/ECC_DSE_Certificate.pdf" target="_blank">DevSecOps Certification (PDF)</a>
 </div>
 
@@ -89,4 +89,4 @@ flowchart TD
 In alignment with **DevSecOps Essentials (DSE)** industry standards:
 1. **Static Analysis (SAST):** Automated `gosec` and `cargo clippy` scanning in CI pipelines to prevent memory leaks and insecure randomness.
 2. **Secret Leak Prevention:** Strict `.gitleaks.toml` rules blocking commits with high-entropy keys or test certificates.
-3. **Network Isolation:** Hardened reverse proxy configuration with Caddy for TLS termination and DoS mitigation.
+3. **Network Isolation & Cost Efficiency:** Hardened network boundary with `3× PostgreSQL` over `NATS mTLS`, distroless Go microservices, Caddy reverse proxy for TLS termination, and Azure DevOps CI/CD operated at **\$14.98 total operating cost**.

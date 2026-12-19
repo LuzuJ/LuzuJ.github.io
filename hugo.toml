@@ -29,9 +29,6 @@ buildDrafts = false
   [[module.mounts]]
     source = 'static'
     target = 'static'
-  [[module.mounts]]
-    source = 'docs'
-    target = 'static/docs'
 
 [markup]
   [markup.goldmark]

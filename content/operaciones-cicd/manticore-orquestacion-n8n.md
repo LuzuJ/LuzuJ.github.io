@@ -1,9 +1,9 @@
 ---
-title: "Manticore Labs — Orquestación de Procesos y Sincronización Idempotente"
-description: "Ingeniería de automatización de flujos operativos inter-equipos con n8n y la API de Notion bajo control de rate limiting e idempotencia."
-date: 2026-09-25
+title: "Manticore Labs — Orquestación AI, MCP y Sincronización Idempotente"
+description: "Ingeniería de portales operativos, automatización con n8n, Notion API y DeepSeek API, e ingeniería asistida por IA en producción (MCP, Cursor, agentes y skills)."
+date: 2026-12-19
 weight: 50
-tags: ["n8n", "Notion API", "Automation", "Distributed Workflows", "CI/CD", "Idempotency"]
+tags: ["n8n", "Notion API", "DeepSeek API", "MCP", "AI Agents", "Automation", "CI/CD", "Idempotency"]
 ---
 
 <div class="action-links">
@@ -41,3 +41,8 @@ $$t_{\text{wait}} = \min(t_{\max}, t_{\text{base}} \cdot 2^{\text{reintento}}) +
 
 ### 2.2. Control de Idempotencia y Prevención de Ciclos
 Para flujos bidireccionales, el mayor riesgo es el disparo de bucles infinitos de actualización. La pipeline calcula un hash SHA-256 de los campos modificados del registro; si el hash entrante coincide con el último estado persistido en la base de control, el evento se descarta en tiempo cero, previniendo loops y sobrecostes de API.
+
+## 3. Portales Operativos, DeepSeek API e Ingeniería Asistida por IA (MCP)
+* **Portales Internos Basados en Roles:** Desarrollo backend y frontend para la gestión operativa interna y control de accesos por rol.
+* **Pipelines con DeepSeek API:** Automatización de levantamiento de requerimientos, documentación centralizada, control de tiempo/reuniones y prospección integrando `n8n`, `Notion API` y `DeepSeek API`.
+* **Flujos de Ingeniería con IA en Producción:** Operación de integraciones **MCP (Model Context Protocol)**, configuración avanzada de **Cursor** y automatización reproducible mediante **agentes y skills**.

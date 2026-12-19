@@ -1,6 +1,6 @@
 ---
 title: "Jonathan Luzuriaga | Systems & Applied AI"
-date: 2026-09-25
+date: 2026-12-19
 draft: false
 ---
 
@@ -27,14 +27,27 @@ Sistemas diseñados bajo supuestos de red hostil, persistencia inmutable y desac
 Plataforma de emisión de fallos judiciales anónimos pero criptográficamente auditables. El sistema implementa firmas de umbral y de grupo para proteger la identidad física del magistrado mientras garantiza integridad y no repudio absoluto.
 
 <div class="action-links">
-  <a class="action-btn btn-code" href="https://github.com/LynxCores/Juez-Seguro.git" target="_blank" rel="noopener">Ver Código (GitHub)</a>
+  <a class="action-btn btn-code" href="https://github.com/LynxCores/Juez-Seguro" target="_blank" rel="noopener">Ver Código (GitHub)</a>
   <a class="action-btn btn-arch" href="/sistemas-distribuidos/juez-seguro/">Leer Arquitectura</a>
 </div>
 
 * **Topología Multi-Lenguaje:** Separación estricta entre el cliente de escritorio en **Rust** (Tauri v2) que ejecuta firma criptográfica local en memoria aislada (FROST-ed25519) y el plano de control backend distribuido en **Go**.
 * **Mitigación de Cuellos de Botella Asíncronos:** Ingesta y distribución de eventos mediante **NATS JetStream**, desacoplando la recepción HTTP de los microservicios de validación criptográfica (`ms-validador`) y registro (`ms-persistencia`).
 * **Persistencia Inmutable:** Almacenamiento en **PostgreSQL** mediante esquema append-only con encadenamiento criptográfico por hash SHA-256 (ledger inmutable) e índices B-Tree optimizados para consultas de auditoría forense.
-* **Modelo Zero-Trust & Aislamiento:** Verificación de identidad con tokens firmados, saneamiento de metadatos de red (scrubbing de IP/User-Agent en el API Gateway) y mTLS en enlaces inter-servicios.
+* **Modelo Zero-Trust & Eficiencia de Costos:** Verificación de identidad con tokens firmados, saneamiento de metadatos (IP/User-Agent), `3× PostgreSQL` sobre `NATS mTLS`, microservicios Go *distroless* y CI/CD en Azure DevOps por **\$14.98 de costo operativo total**.
+
+### T-593 — Plataforma Cívica Electoral Abierta (Serverless & Edge Proxy)
+
+Plataforma serverless que indexa **7,694 listas** y **7,690 PDFs oficiales** del CNE (24 provincias, 469 organizaciones políticas) con auditoría competencial determinista bajo el **COOTAD** y trazabilidad exacta por página.
+
+<div class="action-links">
+  <a class="action-btn btn-arch" href="https://t-593.pages.dev/" target="_blank" rel="noopener">Abrir Plataforma (Live)</a>
+  <a class="action-btn btn-code" href="https://github.com/LuzuJ/T-593" target="_blank" rel="noopener">Ver Código (GitHub)</a>
+  <a class="action-btn btn-arch" href="/sistemas-distribuidos/t593-plataforma-civica/">Leer Arquitectura</a>
+</div>
+
+* **Pipeline Offline Determinista:** Extracción e indexación en Python (`PyMuPDF` + `RapidOCR` sobre ONNX) particionada en 24 shards JSON por provincia para carga instantánea sin backend.
+* **Motor Legal Compartido (Cero LLM):** Single Source of Truth (`reglas_cootad.json`) ejecutado tanto offline como en fallback de cliente (`pdfjs-dist`), con proxy CORS `/cne-plan` en Cloudflare Pages.
 
 ---
 
@@ -57,14 +70,27 @@ Publicación científica en *Applied Human Factors and Ergonomics (AHFE) 2026*, 
   * **Lion:** Reemplazo de momentos de segundo orden por la operación `sign(momentum)`, reduciendo la huella de memoria del optimizador al 50% y acelerando el throughput en arquitecturas tipo Transformer.
   * **Sophia:** Estimación diagonal del Hessiano mediante perturbaciones estocásticas con clipping agresivo, previniendo oscilaciones catastróficas en superficies de pérdida no convexas y reduciendo pasos de convergencia.
   * **Adan:** Estimación simultánea de gradientes y diferencias de gradiente para acelerar convergencia con menor conteo de FLOPS totales.
-* **Búsqueda Simbólica Evolutiva:** Pipeline experimental implementado en Python para el descubrimiento y evaluación automatizada de variantes de optimizadores.
+* **Búsqueda Simbólica Evolutiva & CPU Local:** Pipeline en Python para descubrimiento de optimizadores y experimentos *Zero-State* con **Qwen-3.0-4B** sobre CPU de portátil bajo límites estrictos de RAM (investigación de tesis en EPN).
+
+### AlarMetric — Plataforma Local-First de Morfometría Geométrica Alar
+
+Aplicación web progresiva (PWA) científica 100% offline que unifica el flujo de `tpsUtil` + `tpsDig2` + `MorphoJ` en el navegador para entomología y biología evolutiva, desplegada en Cloudflare Pages.
+
+<div class="action-links">
+  <a class="action-btn btn-arch" href="https://alarmetric.pages.dev/" target="_blank" rel="noopener">Abrir Plataforma (Live)</a>
+  <a class="action-btn btn-code" href="https://github.com/LuzuJ/AlarMetric" target="_blank" rel="noopener">Ver Código (GitHub)</a>
+  <a class="action-btn btn-arch" href="/investigacion-ia/alarmetric-morfometria/">Leer Arquitectura</a>
+</div>
+
+* **Visión y Álgebra Lineal sin Dependencias (`< 45 KB`):** Implementación directa sobre `Float64Array`/`Uint8Array` (Bradley-Roth $O(W\cdot H)$, homografía proyectiva `DLT` con marcadores fiduciales `4×4`, esqueletización Zhang-Suen) en `Web Worker` con `Transferable ArrayBuffers` (60 FPS).
+* **Inferencia `.ONNX` Local (`WASM`) y Estadística Publicable:** Gestor pluggable de modelos `.onnx` (incluye especialista de 19 landmarks para *Apis mellifera*), `GPA`, `PCA`, `CVA` regularizado (Tikhonov/Jacobi para $p > N$) con `LOOCV`, **Procrustes ANOVA** e `IndexedDB` con caché `LRU`.
 
 ### Pipeline Multietiqueta de Bioacústica (BirdCLEF 2026)
 
 Arquitectura de procesamiento de audio continuo para la detección de eventos sonoros de fauna en ecosistemas de alta interferencia ambiental (Kaggle / Cornell Lab of Ornithology).
 
 <div class="action-links">
-  <a class="action-btn btn-code" href="https://github.com/LuzuJ" target="_blank" rel="noopener">Ver Pipeline (GitHub)</a>
+  <a class="action-btn btn-code" href="https://github.com/LuzuJ/BirdCLEF_Repo" target="_blank" rel="noopener">Repositorio BirdCLEF (GitHub)</a>
   <a class="action-btn btn-arch" href="/investigacion-ia/birdclef-acustica/">Leer Arquitectura</a>
 </div>
 
@@ -78,10 +104,11 @@ Arquitectura distribuida para el diagnóstico temprano de fitopatologías en pla
 
 <div class="action-links">
   <a class="action-btn btn-code" href="https://github.com/LynxCores" target="_blank" rel="noopener">Ver Organización (GitHub)</a>
+  <a class="action-btn btn-code" href="https://github.com/LuzuJ/Agro_RedConect" target="_blank" rel="noopener">App Móvil (GitHub)</a>
   <a class="action-btn btn-arch" href="/investigacion-ia/lynx-cores-cloud-edge/">Leer Arquitectura</a>
 </div>
 
-* **Inferencia Local (Offline-First):** Modelo YOLO cuantizado (INT8) ejecutado directamente en el dispositivo móvil del agricultor, garantizando diagnósticos en menos de 200 ms sin conectividad celular.
+* **Inferencia Local (Offline-First):** Modelo `YOLOv8n` cuantizado (`INT8`) en TensorFlow Lite (`react-native-fast-tflite`), alcanzando **95.48% mAP@50** (93.72% precisión, 90.27% recall) con latencia de `~120–280 ms` en dispositivo y `0 MB` de datos móviles.
 * **Orquestación Cloud Asíncrona:** Cuando el dispositivo restablece conexión, un despachador sincroniza lotes de inferencias con metadatos geoespaciales hacia un clúster backend para trazabilidad epidemiológica regional.
 
 ### Modelado Out-of-Core para Riego Inteligente
@@ -102,17 +129,27 @@ Sistema de predicción de estrés hídrico agrícola a partir de telemetría y d
 
 Automatización de flujos críticos de datos e infraestructura para mitigar fricción humana y garantizar consistencia de estados entre sistemas.
 
-### Manticore Labs — Automatización Backend y Sincronización Idempotente
+### Manticore Labs — Portales Operativos, AI Workflows (MCP) y Sincronización Idempotente
 
-Plataforma de automatización de operaciones inter-departamentales integrando flujos de datos asíncronos y bases de conocimiento corporativas.
+Plataforma de gestión operativa basada en roles, automatizaciones internas con LLMs y flujos de ingeniería asistida por IA en producción.
 
 <div class="action-links">
-  <a class="action-btn btn-code" href="https://github.com/LuzuJ" target="_blank" rel="noopener">Ver Código / Flujos</a>
+  <a class="action-btn btn-code" href="https://github.com/LuzuJ" target="_blank" rel="noopener">Ver Perfil GitHub</a>
   <a class="action-btn btn-arch" href="/operaciones-cicd/manticore-orquestacion-n8n/">Leer Arquitectura</a>
 </div>
 
-* **Orquestación con n8n:** Construcción de pipelines de eventos reactivos activados por webhooks para la ingestión y transformación de estados operativos.
-* **Sincronización con Notion API:** Conectores bidireccionales con manejo de rate-limiting (429), reintentos exponenciales con jitter y control de idempotencia para sincronizar documentación técnica sin bloqueos ni inconsistencias de versión.
+* **Orquestación con n8n, Notion API y DeepSeek API:** Pipelines reactivos con rate-limiting (`< 3 req/s`), backoff exponencial con jitter ante HTTP 429 e idempotencia por hash SHA-256 para documentación, requerimientos y prospección.
+* **Ingeniería Asistida por IA en Producción:** Integraciones **MCP (Model Context Protocol)**, configuración avanzada de **Cursor** y automatización reproducible mediante **agentes y skills**.
+
+### SERINDPET — Migración ERP Legacy y Optimización SQL
+
+Migración de plataforma ERP legacy en **C#** a arquitectura moderna en **Node.js** (**Next.js** / **Express**, **SQL Server**) con pipelines CI/CD en GitHub Actions y Azure DevOps.
+
+<div class="action-links">
+  <a class="action-btn btn-arch" href="/operaciones-cicd/serindpet-migracion-erp/">Leer Arquitectura</a>
+</div>
+
+* **Optimización de Latencia (~83%):** Tablas hash/diccionarios en memoria e índices SQL que redujeron tiempos de carga críticos de `>3 s` a `<0.5 s`.
 
 ---
 

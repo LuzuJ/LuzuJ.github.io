@@ -1,0 +1,348 @@
+{{- define "main" }}
+{{- $isEn := eq .Site.Language.Lang "en" }}
+{{- $prefix := cond $isEn "/en" "" }}
+
+<div class="codex-home">
+  <!-- HERO: Open Atmospheric Artwork (Cuaderno Light / Óleo Dark) + KPI Strip -->
+  <section class="codex-hero">
+    <div class="codex-hero-bg" aria-hidden="true"></div>
+    <div class="codex-hero-inner">
+      <div class="codex-hero-content">
+        <div class="codex-eyebrow codex-mono">
+          {{- if $isEn }}Systems Engineering · Applied AI · Zero-Trust{{- else }}Ingeniería de Sistemas · IA Aplicada · Zero-Trust{{- end -}}
+        </div>
+        <h1>
+          {{- if $isEn }}From <em>ink</em> to silicon.<br/>Systems under real constraints.{{- else }}Del <em>trazo</em> al silicio.<br/>Sistemas bajo restricción real.{{- end -}}
+        </h1>
+        <p class="codex-hero-desc">
+          {{- if $isEn }}
+            Software Engineering (EPN) and published <strong>AHFE International 2026</strong> author. Low-cost Zero-Trust distributed systems, local-first Edge AI in WASM/TFLite, deterministic data pipelines, and production MCP workflows.
+          {{- else }}
+            Ingeniería de Software (EPN) y autor publicado en <strong>AHFE International 2026</strong>. Arquitecturas distribuidas Zero-Trust de bajo costo, Edge AI local-first en WASM/TFLite, pipelines deterministas y flujos MCP en producción.
+          {{- end -}}
+        </p>
+        <div class="codex-cta-row codex-mono">
+          <a class="codex-btn codex-btn-ember" href="#sistemas">
+            {{- if $isEn }}Inspect Systems ↓{{- else }}Inspeccionar Sistemas ↓{{- end -}}
+          </a>
+          <a class="codex-btn" href="{{ if $isEn }}/docs/Jonathan_J_Luzuriaga_CV_EN.pdf{{ else }}/docs/CV_Jonathan_J_Luzuriaga_ES.pdf{{ end }}" target="_blank">
+            {{- if $isEn }}Resume [PDF]{{- else }}CV [PDF]{{- end -}}
+          </a>
+          <a class="codex-btn" href="https://github.com/LuzuJ" target="_blank" rel="noopener">GitHub @LuzuJ</a>
+          <a class="codex-btn" href="https://www.linkedin.com/in/jonathan-luzuriaga/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="codex-kpi-bar codex-mono">
+      <div class="codex-kpi-item">
+        <strong>&lt; 45 KB</strong>
+        <span>{{ if $isEn }}Zero-Dep CV Engine (AlarMetric){{ else }}Motor CV sin OpenCV (AlarMetric){{ end }}</span>
+      </div>
+      <div class="codex-kpi-item">
+        <strong>7,694</strong>
+        <span>{{ if $isEn }}CNE Lists · Zero-LLM (T-593){{ else }}Listas CNE · Cero LLM (T-593){{ end }}</span>
+      </div>
+      <div class="codex-kpi-item">
+        <strong>95.48%</strong>
+        <span>{{ if $isEn }}mAP@50 TFLite INT8 (Lynx Cores){{ else }}mAP@50 TFLite INT8 (Lynx Cores){{ end }}</span>
+      </div>
+      <div class="codex-kpi-item">
+        <strong>$14.98</strong>
+        <span>{{ if $isEn }}Zero-Trust Total Ops (Juez Seguro){{ else }}Costo Zero-Trust (Juez Seguro){{ end }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <div class="codex-container" id="sistemas">
+    <div class="codex-sec-header">
+      <div>
+        <div class="codex-sec-num codex-mono">
+          {{- if $isEn }}ENGINEERING PLATES{{- else }}LÁMINAS DE INGENIERÍA{{- end -}}
+        </div>
+        <h2>
+          {{- if $isEn }}Verifiable Systems &amp; Research{{- else }}Sistemas Verificables e Investigación{{- end -}}
+        </h2>
+      </div>
+      <div class="codex-filters codex-mono">
+        <button class="codex-fbtn active" data-filter="all">{{ if $isEn }}All{{ else }}Todos{{ end }}</button>
+        <button class="codex-fbtn" data-filter="edge">Edge AI &amp; CV</button>
+        <button class="codex-fbtn" data-filter="dist">{{ if $isEn }}Distributed{{ else }}Distribuidos{{ end }}</button>
+        <button class="codex-fbtn" data-filter="research">{{ if $isEn }}Research{{ else }}Investigación{{ end }}</button>
+        <button class="codex-fbtn" data-filter="ops">Ops &amp; CI/CD</button>
+      </div>
+    </div>
+
+    <!-- 4 PRIMARY VISUAL SHOWCASE PLATES -->
+    <div class="codex-plates">
+      <!-- Plate I: AlarMetric -->
+      <article class="codex-plate" data-cat="edge">
+        <div class="codex-plate-media" data-zoom-src="/images/showcase_alarmetric.jpg" data-zoom-title="AlarMetric — 19-Landmark Wing Morphometrics (0.94 px mean error)">
+          <img src="/images/showcase_alarmetric.jpg" alt="AlarMetric real landmark detection" loading="lazy" />
+          <span class="codex-plate-tag codex-mono">{{ if $isEn }}Plate I · Edge CV{{ else }}Lámina I · Edge CV{{ end }}</span>
+          <span class="codex-plate-live codex-mono">● LIVE</span>
+        </div>
+        <div class="codex-plate-body">
+          <h3>{{ if $isEn }}AlarMetric — Local-First Geometric Morphometrics{{ else }}AlarMetric — Morfometría Geométrica Local-First{{ end }}</h3>
+          <p>
+            {{- if $isEn }}
+              100% offline scientific PWA unifying tpsUtil, tpsDig2, and MorphoJ in the browser. Zero-dependency CV &amp; linear algebra engine in a Web Worker (60 FPS) + local .ONNX WASM manager.
+            {{- else }}
+              PWA científica 100% offline que unifica tpsUtil, tpsDig2 y MorphoJ en el navegador. Motor propio de visión y álgebra lineal sin dependencias en Web Worker (60 FPS) + gestor local de modelos .ONNX en WASM.
+            {{- end -}}
+          </p>
+          <div class="codex-specs codex-mono">
+            <div class="codex-spec"><strong>&lt; 45 KB</strong><span>{{ if $isEn }}CV Engine{{ else }}Motor CV{{ end }}</span></div>
+            <div class="codex-spec"><strong>0.94 px</strong><span>{{ if $isEn }}Mean Error{{ else }}Error Medio{{ end }}</span></div>
+            <div class="codex-spec"><strong>0 MB</strong><span>Cloud Upload</span></div>
+          </div>
+          <div class="codex-plate-foot codex-mono">
+            <a class="codex-btn codex-btn-ember" href="https://alarmetric.pages.dev/" target="_blank" rel="noopener">{{ if $isEn }}Open Live ↗{{ else }}Abrir Live ↗{{ end }}</a>
+            <a class="codex-btn" href="https://github.com/LuzuJ/AlarMetric" target="_blank" rel="noopener">GitHub</a>
+            <a class="codex-btn" href="{{ $prefix }}/investigacion-ia/alarmetric-morfometria/">{{ if $isEn }}Architecture{{ else }}Arquitectura{{ end }}</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Plate II: T-593 -->
+      <article class="codex-plate" data-cat="dist">
+        <div class="codex-plate-media" data-zoom-src="/images/showcase_t593_mapa.jpg" data-zoom-title="T-593 — Territorial Explorer of 7,694 Official CNE Lists">
+          <img src="/images/showcase_t593_mapa.jpg" alt="T-593 territorial explorer" loading="lazy" />
+          <span class="codex-plate-tag codex-mono">{{ if $isEn }}Plate II · Serverless{{ else }}Lámina II · Serverless{{ end }}</span>
+          <span class="codex-plate-live codex-mono">● LIVE</span>
+        </div>
+        <div class="codex-plate-body">
+          <h3>{{ if $isEn }}T-593 — Open Civic Electoral Platform{{ else }}T-593 — Plataforma Cívica Electoral Abierta{{ end }}</h3>
+          <p>
+            {{- if $isEn }}
+              Serverless civic platform indexing 7,694 candidate lists and 7,690 official CNE PDFs with a deterministic offline Python pipeline (PyMuPDF + RapidOCR), shared COOTAD JSON legal engine (zero LLM), and page-exact pdfjs-dist traceability.
+            {{- else }}
+              Plataforma serverless que indexa 7,694 listas y 7,690 PDFs oficiales del CNE mediante pipeline offline determinista (PyMuPDF + RapidOCR), motor legal COOTAD en JSON sin LLM y trazabilidad exacta por página.
+            {{- end -}}
+          </p>
+          <div class="codex-specs codex-mono">
+            <div class="codex-spec"><strong>7,694</strong><span>{{ if $isEn }}CNE Lists{{ else }}Listas CNE{{ end }}</span></div>
+            <div class="codex-spec"><strong>24 Shards</strong><span>JSON Edge</span></div>
+            <div class="codex-spec"><strong>0 LLM</strong><span>{{ if $isEn }}Deterministic{{ else }}Determinista{{ end }}</span></div>
+          </div>
+          <div class="codex-plate-foot codex-mono">
+            <a class="codex-btn codex-btn-ember" href="https://t-593.pages.dev/" target="_blank" rel="noopener">{{ if $isEn }}Open Live ↗{{ else }}Abrir Live ↗{{ end }}</a>
+            <a class="codex-btn" href="https://github.com/LuzuJ/T-593" target="_blank" rel="noopener">GitHub</a>
+            <a class="codex-btn" href="{{ $prefix }}/sistemas-distribuidos/t593-plataforma-civica/">{{ if $isEn }}Architecture{{ else }}Arquitectura{{ end }}</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Plate III: AHFE 2026 -->
+      <article class="codex-plate" data-cat="research">
+        <div class="codex-plate-media" data-zoom-src="/images/results_vs_Adam.png" data-zoom-title="AHFE 2026 — Empirical Convergence: Discovered Optimizers vs Adam">
+          <img src="/images/results_vs_Adam.png" alt="AHFE 2026 empirical convergence benchmark" loading="lazy" />
+          <span class="codex-plate-tag codex-mono">{{ if $isEn }}Plate III · AHFE 2026{{ else }}Lámina III · AHFE 2026{{ end }}</span>
+        </div>
+        <div class="codex-plate-body">
+          <h3>{{ if $isEn }}Deep Learning Optimizer Taxonomy &amp; Symbolic CPU{{ else }}Taxonomía de Optimizadores &amp; Symbolic Discovery{{ end }}</h3>
+          <p>
+            {{- if $isEn }}
+              Peer-reviewed paper at AHFE International 2026 (Vol. 203, Istanbul) classifying Lion (-50% VRAM), Sophia, and Adan, extended with Zero-State symbolic discovery experiments on Qwen-3.0-4B over laptop CPU.
+            {{- else }}
+              Publicación científica en AHFE International 2026 (Vol. 203, Estambul) analizando Lion (-50% VRAM), Sophia y Adan, extendida con búsqueda simbólica Zero-State sobre Qwen-3.0-4B en CPU portátil.
+            {{- end -}}
+          </p>
+          <div class="codex-specs codex-mono">
+            <div class="codex-spec"><strong>-50%</strong><span>{{ if $isEn }}VRAM (Lion){{ else }}VRAM (Lion){{ end }}</span></div>
+            <div class="codex-spec"><strong>Vol. 203</strong><span>AHFE Open</span></div>
+            <div class="codex-spec"><strong>4B CPU</strong><span>Zero-State</span></div>
+          </div>
+          <div class="codex-plate-foot codex-mono">
+            <a class="codex-btn" href="https://openaccess.cms-conferences.org/publications/book/978-1-964867-79-3/article/978-1-964867-79-3_15" target="_blank" rel="noopener">DOI 10.54941 ↗</a>
+            <a class="codex-btn" href="https://github.com/LuzuJ/Experimentos-LLMs" target="_blank" rel="noopener">GitHub</a>
+            <a class="codex-btn" href="{{ $prefix }}/investigacion-ia/taxonomia-optimizadores-ahfe/">{{ if $isEn }}Architecture{{ else }}Arquitectura{{ end }}</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Plate IV: El Juez Seguro (Custom Zero-Trust Architecture Schematic SVG) -->
+      <article class="codex-plate" data-cat="dist">
+        <div class="codex-plate-media codex-plate-media-svg" data-zoom-svg="true" data-zoom-title="El Juez Seguro — Topología Zero-Trust (Rust FROST + Go + NATS mTLS + 3× PostgreSQL)">
+          <svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El Juez Seguro Zero-Trust Architecture">
+            <defs>
+              <marker id="jz-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--codex-ember)"/>
+              </marker>
+            </defs>
+            <!-- Trusted Zone -->
+            <rect x="20" y="54" width="168" height="214" rx="4" fill="var(--codex-surface)" stroke="var(--codex-gold)" stroke-dasharray="5 4"/>
+            <text x="104" y="76" fill="var(--codex-gold)" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" letter-spacing="1">TRUSTED CLIENT</text>
+            <rect x="34" y="94" width="140" height="68" rx="3" fill="var(--codex-bg)" stroke="var(--codex-border)"/>
+            <text x="104" y="120" fill="var(--codex-text)" font-size="12" font-family="JetBrains Mono, monospace" font-weight="600" text-anchor="middle">Tauri v2 + Rust</text>
+            <text x="104" y="140" fill="var(--codex-muted)" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">FROST-ed25519</text>
+            <rect x="34" y="178" width="140" height="68" rx="3" fill="var(--codex-bg)" stroke="var(--codex-border-soft)"/>
+            <text x="104" y="205" fill="var(--codex-text)" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">SQLCipher Outbox</text>
+            <text x="104" y="224" fill="var(--codex-muted)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">Zeroize + Jitter</text>
+
+            <!-- Arrow Client -> Gateway -->
+            <line x1="188" y1="158" x2="232" y2="158" stroke="var(--codex-ember)" stroke-width="2" marker-end="url(#jz-arr)"/>
+            <text x="210" y="146" fill="var(--codex-ember)" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">mTLS</text>
+
+            <!-- Untrusted Cloud Boundary -->
+            <rect x="236" y="54" width="384" height="214" rx="4" fill="var(--codex-surface)" stroke="var(--codex-ember)" stroke-dasharray="5 4"/>
+            <text x="428" y="76" fill="var(--codex-ember)" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" letter-spacing="1">ZERO-TRUST CLOUD ($14.98 OPS)</text>
+
+            <!-- Gateway -->
+            <rect x="252" y="108" width="108" height="100" rx="3" fill="var(--codex-bg)" stroke="var(--codex-border)"/>
+            <text x="306" y="138" fill="var(--codex-text)" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600" text-anchor="middle">Go Gateway</text>
+            <text x="306" y="158" fill="var(--codex-muted)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">IP Scrubbing</text>
+            <text x="306" y="176" fill="var(--codex-muted)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">Anti-Replay</text>
+
+            <!-- Arrow Gateway -> NATS -->
+            <line x1="360" y1="158" x2="394" y2="158" stroke="var(--codex-ember)" stroke-width="2" marker-end="url(#jz-arr)"/>
+
+            <!-- NATS -->
+            <rect x="398" y="108" width="84" height="100" rx="3" fill="var(--codex-bg)" stroke="var(--codex-gold)"/>
+            <text x="440" y="148" fill="var(--codex-gold)" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600" text-anchor="middle">NATS</text>
+            <text x="440" y="168" fill="var(--codex-muted)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">JetStream</text>
+            <text x="440" y="185" fill="var(--codex-muted)" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">mTLS Bus</text>
+
+            <!-- Arrows NATS -> 3x PG -->
+            <line x1="482" y1="126" x2="514" y2="112" stroke="var(--codex-ember)" stroke-width="1.8" marker-end="url(#jz-arr)"/>
+            <line x1="482" y1="158" x2="514" y2="158" stroke="var(--codex-ember)" stroke-width="1.8" marker-end="url(#jz-arr)"/>
+            <line x1="482" y1="190" x2="514" y2="204" stroke="var(--codex-ember)" stroke-width="1.8" marker-end="url(#jz-arr)"/>
+
+            <!-- 3x PostgreSQL -->
+            <rect x="518" y="92" width="88" height="38" rx="3" fill="var(--codex-bg)" stroke="var(--codex-border-soft)"/>
+            <text x="562" y="115" fill="var(--codex-text)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">PG Validator</text>
+            <rect x="518" y="140" width="88" height="38" rx="3" fill="var(--codex-bg)" stroke="var(--codex-gold)"/>
+            <text x="562" y="163" fill="var(--codex-gold)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">PG Ledger</text>
+            <rect x="518" y="188" width="88" height="38" rx="3" fill="var(--codex-bg)" stroke="var(--codex-border-soft)"/>
+            <text x="562" y="211" fill="var(--codex-text)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">PG Audit</text>
+          </svg>
+          <span class="codex-plate-tag codex-mono">{{ if $isEn }}Plate IV · Zero-Trust{{ else }}Lámina IV · Zero-Trust{{ end }}</span>
+        </div>
+        <div class="codex-plate-body">
+          <h3>{{ if $isEn }}El Juez Seguro — Zero-Trust &amp; Immutable Ledger{{ else }}El Juez Seguro — Zero-Trust y Ledger Inmutable{{ end }}</h3>
+          <p>
+            {{- if $isEn }}
+              Asymmetric Zero-Trust judicial ecosystem with Rust threshold cryptography (FROST-ed25519 in Tauri v2), distroless Go microservices, 3× PostgreSQL over NATS mTLS, and Azure DevOps CI/CD.
+            {{- else }}
+              Ecosistema judicial Zero-Trust asimétrico con criptografía de umbral en Rust (FROST-ed25519 en Tauri v2), microservicios Go distroless, 3× PostgreSQL sobre NATS mTLS y CI/CD en Azure DevOps.
+            {{- end -}}
+          </p>
+          <div class="codex-specs codex-mono">
+            <div class="codex-spec"><strong>$14.98</strong><span>{{ if $isEn }}Total Ops{{ else }}Costo Total{{ end }}</span></div>
+            <div class="codex-spec"><strong>3× PG</strong><span>NATS mTLS</span></div>
+            <div class="codex-spec"><strong>FROST</strong><span>Rust Ed25519</span></div>
+          </div>
+          <div class="codex-plate-foot codex-mono">
+            <a class="codex-btn" href="https://github.com/LynxCores/Juez-Seguro" target="_blank" rel="noopener">GitHub</a>
+            <a class="codex-btn" href="{{ $prefix }}/sistemas-distribuidos/juez-seguro/">{{ if $isEn }}C4 Architecture{{ else }}Arquitectura C4{{ end }}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- SECONDARY ARCHIVE LEDGER -->
+    <section class="codex-ledger">
+      <div class="codex-sec-header" style="margin-bottom:0.5rem">
+        <div>
+          <div class="codex-sec-num codex-mono">{{ if $isEn }}COMPLETE ARCHIVE{{ else }}ARCHIVO TÉCNICO COMPLETO{{ end }}</div>
+          <h2>{{ if $isEn }}Edge AI, Bioacoustics &amp; Operations{{ else }}Edge AI, Bioacústica y Orquestación{{ end }}</h2>
+        </div>
+      </div>
+
+      <div class="codex-ledger-row" data-cat="edge">
+        <span class="codex-ledger-cat codex-mono">V · EDGE AI</span>
+        <span class="codex-ledger-title">Lynx Cores (Vixora Tech)</span>
+        <span class="codex-ledger-desc">{{ if $isEn }}Offline mobile app (React Native, SQLite) with YOLOv8n INT8 in TFLite: 95.48% mAP@50, ~120–280 ms, 0 MB data. 2nd place Hult Prize EPN.{{ else }}App móvil 100% offline (React Native, SQLite) con YOLOv8n INT8 en TFLite: 95.48% mAP@50, ~120–280 ms, 0 MB datos. 2° lugar Hult Prize EPN.{{ end }}</span>
+        <div class="codex-cta-row codex-mono">
+          <a class="codex-btn" href="https://github.com/LuzuJ/Agro_RedConect" target="_blank" rel="noopener">App</a>
+          <a class="codex-btn" href="{{ $prefix }}/investigacion-ia/lynx-cores-cloud-edge/">{{ if $isEn }}Read{{ else }}Leer{{ end }}</a>
+        </div>
+      </div>
+
+      <div class="codex-ledger-row" data-cat="research">
+        <span class="codex-ledger-cat codex-mono">VI · AUDIO</span>
+        <span class="codex-ledger-title">BirdCLEF 2026 (Kaggle)</span>
+        <span class="codex-ledger-desc">{{ if $isEn }}Continuous 32 kHz bioacoustics pipeline, SNN (snntorch), SpecAugment/Mixup, and AdEMAMix distillation (90 MB → 4 MB).{{ else }}Pipeline bioacústico continuo 32 kHz, SNN (snntorch), SpecAugment/Mixup y destilación con AdEMAMix (90 MB → 4 MB).{{ end }}</span>
+        <div class="codex-cta-row codex-mono">
+          <a class="codex-btn" href="https://github.com/LuzuJ/BirdCLEF_Repo" target="_blank" rel="noopener">GitHub</a>
+          <a class="codex-btn" href="{{ $prefix }}/investigacion-ia/birdclef-acustica/">{{ if $isEn }}Read{{ else }}Leer{{ end }}</a>
+        </div>
+      </div>
+
+      <div class="codex-ledger-row" data-cat="research">
+        <span class="codex-ledger-cat codex-mono">VII · DATA</span>
+        <span class="codex-ledger-title">{{ if $isEn }}Intelligent Irrigation (Dask){{ else }}Riego Inteligente (Dask){{ end }}</span>
+        <span class="codex-ledger-desc">{{ if $isEn }}Out-of-core geospatial telemetry processing with Dask + hybrid XGBoost/LSTM ensemble for soil moisture prediction.{{ else }}Procesamiento geoespacial fuera de memoria con Dask + ensamble híbrido XGBoost/LSTM para predicción de estrés hídrico.{{ end }}</span>
+        <div class="codex-cta-row codex-mono">
+          <a class="codex-btn" href="https://github.com/LuzuJ/Riego_Inteligente" target="_blank" rel="noopener">GitHub</a>
+          <a class="codex-btn" href="{{ $prefix }}/investigacion-ia/riego-inteligente/">{{ if $isEn }}Read{{ else }}Leer{{ end }}</a>
+        </div>
+      </div>
+
+      <div class="codex-ledger-row" data-cat="ops">
+        <span class="codex-ledger-cat codex-mono">VIII · MCP</span>
+        <span class="codex-ledger-title">Manticore Labs</span>
+        <span class="codex-ledger-desc">{{ if $isEn }}Role-based operational portals, n8n + Notion + DeepSeek API (HTTP 429 backoff, SHA-256 idempotency), and production MCP/Cursor agent workflows.{{ else }}Portales operativos basados en roles, pipelines n8n + Notion + DeepSeek API (backoff 429, idempotencia SHA-256) e ingeniería con MCP, Cursor y agentes.{{ end }}</span>
+        <div class="codex-cta-row codex-mono">
+          <a class="codex-btn" href="{{ $prefix }}/operaciones-cicd/manticore-orquestacion-n8n/">{{ if $isEn }}Read{{ else }}Leer{{ end }}</a>
+        </div>
+      </div>
+
+      <div class="codex-ledger-row" data-cat="ops">
+        <span class="codex-ledger-cat codex-mono">IX · ERP</span>
+        <span class="codex-ledger-title">SERINDPET</span>
+        <span class="codex-ledger-desc">{{ if $isEn }}Legacy C# ERP migration to Next.js/Express + SQL Server with GitHub Actions/Azure DevOps CI/CD. Critical queries reduced from &gt;3s to &lt;0.5s (~83%).{{ else }}Migración de ERP legacy C# a Next.js/Express + SQL Server con CI/CD en GitHub Actions y Azure DevOps. Consultas críticas de &gt;3s a &lt;0.5s (~83%).{{ end }}</span>
+        <div class="codex-cta-row codex-mono">
+          <a class="codex-btn" href="{{ $prefix }}/operaciones-cicd/serindpet-migracion-erp/">{{ if $isEn }}Read{{ else }}Leer{{ end }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDITED CREDENTIALS -->
+    <section class="codex-creds">
+      <div class="codex-sec-header" style="margin-bottom:1.25rem">
+        <div>
+          <div class="codex-sec-num codex-mono">{{ if $isEn }}THIRD-PARTY VALIDATION{{ else }}VALIDACIÓN EXTERNA{{ end }}</div>
+          <h2>{{ if $isEn }}Audited Credentials &amp; Publications{{ else }}Credenciales Auditadas y Publicaciones{{ end }}</h2>
+        </div>
+        <a class="codex-btn codex-mono" href="{{ $prefix }}/credenciales/dse-eccouncil/">{{ if $isEn }}Audit Details{{ else }}Auditoría Completa{{ end }}</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>{{ if $isEn }}Credential{{ else }}Credencial{{ end }}</th>
+            <th>{{ if $isEn }}Issuer{{ else }}Organismo{{ end }}</th>
+            <th>ID / DOI</th>
+            <th>{{ if $isEn }}Date{{ else }}Vigencia{{ end }}</th>
+            <th>{{ if $isEn }}Verification{{ else }}Verificación{{ end }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>DevSecOps Essentials (DSE)</strong></td>
+            <td>EC-Council</td>
+            <td class="codex-mono">ECC6947035182</td>
+            <td>Jul 2026 – Jul 2029</td>
+            <td><a href="/docs/ECC_DSE_Certificate.pdf" target="_blank">{{ if $isEn }}Certificate PDF{{ else }}Certificado PDF{{ end }}</a></td>
+          </tr>
+          <tr>
+            <td><strong>{{ if $isEn }}Speaker &amp; Co-author AHFE 2026{{ else }}Ponente &amp; Coautor AHFE 2026{{ end }}</strong></td>
+            <td>AHFE International</td>
+            <td class="codex-mono">Paper ID: 1410</td>
+            <td>Jul 2026</td>
+            <td><a href="/docs/AHFE2026_Certificate_Jonathan_Luzuriaga.pdf" target="_blank">{{ if $isEn }}Certificate PDF{{ else }}Certificado PDF{{ end }}</a></td>
+          </tr>
+          <tr>
+            <td><strong>{{ if $isEn }}Indexed Paper (Vol. 203){{ else }}Publicación Indexada (Vol. 203){{ end }}</strong></td>
+            <td>AHFE Open Access</td>
+            <td class="codex-mono">10.54941/ahfe1008074</td>
+            <td>Jul 2026</td>
+            <td><a href="https://doi.org/10.54941/ahfe1008074" target="_blank" rel="noopener">DOI ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+{{- end }}

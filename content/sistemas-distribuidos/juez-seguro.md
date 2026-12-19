@@ -7,7 +7,7 @@ tags: ["Go", "Rust", "Zero-Trust", "NATS", "PostgreSQL", "C4 Model", "Cryptograp
 ---
 
 <div class="action-links">
-  <a class="action-btn btn-code" href="https://github.com/LynxCores/Juez-Seguro.git" target="_blank" rel="noopener">Ver Código (GitHub)</a>
+  <a class="action-btn btn-code" href="https://github.com/LynxCores/Juez-Seguro" target="_blank" rel="noopener">Ver Código (GitHub)</a>
   <a class="action-btn btn-doc" href="/docs/ECC_DSE_Certificate.pdf" target="_blank">Certificación DevSecOps</a>
 </div>
 
@@ -109,4 +109,4 @@ flowchart TD
 En cumplimiento con el estándar de desarrollo seguro y la certificación **DevSecOps Essentials (DSE)**:
 1. **Detección Estática de Vulnerabilidades:** Integración de `gosec` en pipelines CI/CD de Azure DevOps para auditar desbordamientos de memoria, manejo inseguro de números aleatorios y llamadas al sistema.
 2. **Prevención de Fuga de Credenciales:** Reglas estrictas en `.gitleaks.toml` bloqueando commits que contengan llaves criptográficas o certificados de prueba.
-3. **Aislamiento de Red:** Políticas estrictas de red y proxy reverso con Caddy para terminación TLS y protección contra denegación de servicio (DoS).
+3. **Aislamiento de Red y Eficiencia de Costos:** Políticas estrictas de red con `3× PostgreSQL` sobre `NATS mTLS`, microservicios Go *distroless*, proxy reverso con Caddy para terminación TLS y despliegue continuo en Azure DevOps con un **costo operativo total de \$14.98**.

@@ -1,41 +1,157 @@
+<div id="reading-progress" aria-hidden="true"></div>
+
+<dialog id="codex-lightbox">
+  <div class="lightbox-head">
+    <strong class="codex-mono" id="codex-lightbox-title" style="font-size:0.78rem;color:var(--codex-gold)"></strong>
+    <button type="button" class="codex-btn codex-mono" id="codex-lightbox-close" style="padding:0.3rem 0.7rem">✕</button>
+  </div>
+  <div class="lightbox-body" id="codex-lightbox-body"></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    const mermaidNodes = document.querySelectorAll('.mermaid');
-    if (mermaidNodes.length > 0) {
-        const isLight = document.documentElement.dataset.theme === 'light' || 
-                        localStorage.getItem('pref-theme') === 'light';
+    /* 1. Reading Progress Bar */
+    const progressEl = document.getElementById('reading-progress');
+    if (progressEl) {
+        window.addEventListener('scroll', function() {
+            const h = document.documentElement;
+            const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+            progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        }, { passive: true });
+    }
 
-        mermaid.initialize({
-            startOnLoad: false,
-            theme: isLight ? 'default' : 'base',
-            themeVariables: isLight ? {} : {
-                darkMode: true,
-                background: 'transparent',
-                mainBkg: '#1e222a',
-                nodeBorder: '#38bdf8',
-                nodeTextColor: '#f8fafc',
-                primaryColor: '#1e222a',
-                primaryTextColor: '#f8fafc',
-                primaryBorderColor: '#38bdf8',
-                lineColor: '#38bdf8',
-                secondaryColor: '#161920',
-                tertiaryColor: '#1e222a',
-                clusterBkg: '#13151b',
-                clusterBorder: '#475569',
-                titleColor: '#38bdf8',
-                edgeLabelBackground: '#1e222a',
-                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                fontSize: '15px'
-            },
-            securityLevel: 'loose'
+    /* 2. Native Lightbox Helper */
+    const lightbox = document.getElementById('codex-lightbox');
+    const lbTitle = document.getElementById('codex-lightbox-title');
+    const lbBody = document.getElementById('codex-lightbox-body');
+    const lbClose = document.getElementById('codex-lightbox-close');
+
+    function openLightbox(title, htmlContent) {
+        if (!lightbox) return;
+        lbTitle.textContent = title || 'Vista expandida';
+        lbBody.innerHTML = htmlContent;
+        lightbox.showModal();
+    }
+    if (lbClose) lbClose.addEventListener('click', function() { lightbox.close(); });
+    if (lightbox) {
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) lightbox.close();
+        });
+    }
+
+    /* Plate screenshot & SVG click-to-zoom */
+    document.querySelectorAll('[data-zoom-src]').forEach(function(el) {
+        el.addEventListener('click', function() {
+            const src = el.getAttribute('data-zoom-src');
+            const title = el.getAttribute('data-zoom-title') || '';
+            openLightbox(title, '<img src="' + src + '" alt="' + title.replace(/"/g, '&quot;') + '" />');
+        });
+    });
+
+    document.querySelectorAll('[data-zoom-svg]').forEach(function(el) {
+        el.addEventListener('click', function() {
+            const svg = el.querySelector('svg');
+            const title = el.getAttribute('data-zoom-title') || '';
+            if (svg) openLightbox(title, svg.outerHTML);
+        });
+    });
+
+    /* 4. Homepage Instant Domain Filter (Plates + Ledger) */
+    const filterBtns = document.querySelectorAll('.codex-fbtn');
+    if (filterBtns.length > 0) {
+        const items = document.querySelectorAll('.codex-plate[data-cat], .codex-ledger-row[data-cat]');
+        filterBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                const f = btn.getAttribute('data-filter');
+                items.forEach(function(item) {
+                    item.classList.toggle('hidden', f !== 'all' && item.getAttribute('data-cat') !== f);
+                });
+            });
+        });
+    }
+
+    /* 5. Mermaid Dual-Theme Renderer (Cuaderno Light / Óleo Dark) + Click-to-Zoom */
+    const mermaidNodes = Array.from(document.querySelectorAll('.mermaid'));
+    if (mermaidNodes.length > 0 && typeof mermaid !== 'undefined') {
+        mermaidNodes.forEach(function(node) {
+            node.dataset.mermaidSrc = node.textContent;
+            node.title = 'Clic para expandir diagrama';
+            node.addEventListener('click', function() {
+                const svg = node.querySelector('svg');
+                if (svg) openLightbox('Diagrama de Arquitectura (Zoom)', svg.outerHTML);
+            });
         });
 
-        mermaid.run({
-            nodes: mermaidNodes
-        }).catch(function(e) {
-            /* Handled gracefully */
-        });
+        function isLightTheme() {
+            if (document.documentElement.dataset.theme === 'light') return true;
+            if (document.documentElement.dataset.theme === 'dark') return false;
+            return localStorage.getItem('pref-theme') === 'light';
+        }
+
+        function renderMermaid() {
+            const isLight = isLightTheme();
+            mermaidNodes.forEach(function(node) {
+                node.removeAttribute('data-processed');
+                node.textContent = node.dataset.mermaidSrc;
+            });
+
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'base',
+                themeVariables: isLight ? {
+                    darkMode: false,
+                    background: 'transparent',
+                    mainBkg: '#fbf9f5',
+                    nodeBorder: '#1c1917',
+                    nodeTextColor: '#161514',
+                    primaryColor: '#fbf9f5',
+                    primaryTextColor: '#161514',
+                    primaryBorderColor: '#b91c1c',
+                    lineColor: '#524d47',
+                    secondaryColor: '#efe9dc',
+                    tertiaryColor: '#f6f3ec',
+                    clusterBkg: '#f6f3ec',
+                    clusterBorder: '#9a3412',
+                    titleColor: '#b91c1c',
+                    edgeLabelBackground: '#fbf9f5',
+                    fontFamily: 'JetBrains Mono, ui-monospace, monospace',
+                    fontSize: '14px'
+                } : {
+                    darkMode: true,
+                    background: 'transparent',
+                    mainBkg: '#1c1714',
+                    nodeBorder: '#cca262',
+                    nodeTextColor: '#efe6d8',
+                    primaryColor: '#1c1714',
+                    primaryTextColor: '#efe6d8',
+                    primaryBorderColor: '#cca262',
+                    lineColor: '#d4512b',
+                    secondaryColor: '#151210',
+                    tertiaryColor: '#1c1714',
+                    clusterBkg: '#120f0d',
+                    clusterBorder: '#6e5736',
+                    titleColor: '#cca262',
+                    edgeLabelBackground: '#151210',
+                    fontFamily: 'JetBrains Mono, ui-monospace, monospace',
+                    fontSize: '14px'
+                },
+                securityLevel: 'loose'
+            });
+
+            mermaid.run({ nodes: mermaidNodes }).catch(function() {});
+        }
+
+        renderMermaid();
+
+        const toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+            toggle.addEventListener('click', function() {
+                setTimeout(renderMermaid, 40);
+            });
+        }
     }
 });
 </script>

@@ -43,7 +43,7 @@ flowchart TB
 
 ### 2.1. Inferencia en el Borde (Edge AI)
 * **Dataset y Clases:** Modelo entrenado sobre patologías críticas en cacao: `0: Sano`, `1: Monilia`, `2: Fitoftora`.
-* **Optimización del Modelo:** Conversión de pesos a formato ONNX y posterior cuantización a precisión entera de 8 bits (**INT8**). Esto redujo el tamaño del binario del modelo a menos de 15 MB, permitiendo su ejecución local en procesadores móviles de gama media con latencia inferior a 180 ms por cuadro sin conexión.
+* **Optimización del Modelo:** Cuantización post-entrenamiento a precisión entera de 8 bits (**INT8**) de `YOLOv8n` y despliegue en **TensorFlow Lite** (`react-native-fast-tflite`) sobre React Native / Expo. Alcanza **95.48% mAP@50** (93.72% precisión, 90.27% recall) con latencia local de `~120–280 ms` por cuadro y `0 MB` de consumo de datos móviles.
 
 ### 2.2. Protocolo de Sincronización Cloud Idempotente
 * Los registros generados en campo se encolan en una base de datos SQLite local utilizando el patrón **Outbox**.

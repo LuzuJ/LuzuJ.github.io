@@ -43,7 +43,7 @@ flowchart TB
 
 ### 2.1. On-Device Inference (Edge AI)
 * **Dataset Classes:** Target classes calibrated for cacao diseases: `0: Healthy`, `1: Monilia`, `2: Phytophthora`.
-* **Model Optimization:** Conversion to ONNX format with 8-bit integer post-training quantization (**INT8**). The binary model footprint was reduced to under 15 MB, executing on mid-range Android processors in under 180 ms per frame without cellular service.
+* **Model Optimization:** 8-bit integer post-training quantization (**INT8**) of `YOLOv8n` deployed to **TensorFlow Lite** (`react-native-fast-tflite`) inside React Native / Expo, achieving **95.48% mAP@50** (93.72% precision, 90.27% recall), `~120–280 ms` on-device latency per frame, and `0 MB` mobile data usage.
 
 ### 2.2. Idempotent Synchronization Protocol
 * Diagnoses are recorded in an encrypted local SQLite Outbox database.

@@ -59,6 +59,7 @@ $$\theta_t \leftarrow \theta_{t-1} - \eta_t \cdot \text{clip}\left( \frac{m_t}{\
 
 Como soporte empírico de la investigación, implementamos un entorno de búsqueda evolutiva en Python (`Experimentos-LLMs`):
 * **Búsqueda Simbólica Evolutiva:** Un generador formula expresiones algebraicas sobre gradientes y momentos históricos, mientras un evaluador calcula la tasa de convergencia y estabilidad numérica.
+* **Symbolic Discovery on Consumer CPU (`Qwen-3.0-4B`):** Extensión experimental de optimización *Zero-State* e inferencia local con `Qwen-3.0-4B` sobre CPU de portátil bajo restricciones estrictas de RAM y cómputo, alineada con la tesis de Ingeniería de Software en la EPN.
 
 <div style="text-align: center; margin: 1.5rem 0;">
   <img src="/images/results_vs_Adam.png" alt="Curva de Convergencia: Optimizadores Descubiertos vs Adam" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border);" />

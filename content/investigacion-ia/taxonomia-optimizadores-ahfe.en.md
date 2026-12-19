@@ -59,6 +59,7 @@ $$\theta_t \leftarrow \theta_{t-1} - \eta_t \cdot \text{clip}\left( \frac{m_t}{\
 
 To empirically validate mathematical variants, we built an evolutionary search pipeline in Python:
 * **Evolutionary Symbolic Search:** A generator proposes algebraic AST mutations over gradients and momentum, while an evaluator measures empirical convergence rates and numerical stability.
+* **Symbolic Discovery on Consumer CPU (`Qwen-3.0-4B`):** Experimental Zero-State optimization and local inference runs with `Qwen-3.0-4B` on laptop CPU under strict RAM and compute budgets, aligned with EPN undergraduate thesis research.
 
 <div style="text-align: center; margin: 1.5rem 0;">
   <img src="/images/results_vs_Adam.png" alt="Convergence Curve: Discovered Optimizers vs Adam" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border);" />
